@@ -4,22 +4,35 @@ sidebar_position: 6
 
 # Stampanti
 ![](/img/server/printers.png)
-In questa sezione è possibile gestire le stampanti registrati all'interno del gestionale.
+In questa sezione è possibile gestire le stampanti registrate all'interno del gestionale. Ognuna rappresenta un punto di stampa, ad esempio cucina o bar: il dispositivo reale si associa poi nelle [impostazioni di ogni cassa](/docs/client/introduzione#impostazioni-della-cassa).
 
-## Creare un nuovo stampante
+:::info
+Le modifiche sono bloccate finché ci sono casse connesse. Per disconnetterle, vedi [Amministrazione di sistema](amministrazione.md#gestione-client-connessi).
+:::
+
+## Creare una nuova stampante
 ![](/img/server/printers_add.png)  
-Per creare uno nuovo stampante, premere il pulsante `Aggiungi stampante` e compilare il form con i dati richiesti:
-- **Nome**: inserire il nome del stampante
-- **Dividi i prodotti presenti nei pacchetti**: se attivato, se la parte dell'ordine inviata a quella stampante contiene dei pacchetti, i prodotti verranno divisi. Se disattivato, i prodotti verranno stampati indipedentemente dal fatto che siano contenuti in un pacchetto o meno.
+Per creare una nuova stampante, premere il pulsante `Aggiungi stampante` e compilare il form con i dati richiesti:
+- **Nome**: inserire il nome della stampante
+- **Dividi i prodotti presenti nei pacchetti**: se attivato, ogni prodotto di un pacchetto viene stampato singolarmente, come se fosse stato ordinato da solo. Se disattivato, i prodotti vengono stampati insieme, sotto il nome del pacchetto.
+- **Stampante fiscale**: attivarlo per la stampante degli scontrini [(vedi sezione dedicata)](#stampante-fiscale)
+- **Stampa gli sconti**: se attivato, vengono stampati anche gli sconti applicati all'ordine
 - **Categorie**: selezionare le categorie di prodotti che verranno stampati da quella stampante
 
 :::warning
 Il nome delle stampanti deve essere **univoco**. Non è possibile creare due stampanti con lo stesso nome.
 :::
 
+## Stampante fiscale
+La stampante fiscale stampa gli scontrini emessi con la [fiscalizzazione CassaPlus](cassaplus.md). Stampa sempre gli sconti e divide sempre i prodotti dei pacchetti: queste due opzioni non sono modificabili.
+
+:::warning
+Quando la fiscalizzazione è attiva deve esistere **almeno una stampante fiscale**. L'ultima rimasta non può essere eliminata né trasformata in una stampante normale.
+:::
+
 ## Modificare una stampante
-Per modificare una stampante, premere il pulsante di modifica _(matita stilizzata)_ nella riga corrispondente al stampante che si intende modificare.  
-Compilare il form con i dati richiesti e premere il pulsante `Modifica Stampante` per confermare le modifiche.
+Per modificare una stampante, premere il pulsante di modifica _(matita stilizzata)_ nella riga corrispondente alla stampante che si intende modificare.  
+Compilare il form con i dati richiesti e premere il pulsante `Salva modifiche` per confermare le modifiche.
 
 ## Eliminare una stampante
-Per eliminare una stampante, premere il pulsante di eliminazione _(cestino stilizzato)_ nella riga corrispondente al stampante che si intende eliminare.
+Per eliminare una stampante, premere il pulsante di eliminazione _(cestino stilizzato)_ nella riga corrispondente alla stampante che si intende eliminare.
