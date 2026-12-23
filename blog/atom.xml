@@ -2,11 +2,38 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://docs.sagrest.it/blog</id>
     <title>Sagrest Blog</title>
-    <updated>2026-06-15T00:00:00.000Z</updated>
+    <updated>2026-12-23T00:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://docs.sagrest.it/blog"/>
     <subtitle>Sagrest Blog</subtitle>
     <icon>https://docs.sagrest.it/img/favicon.ico</icon>
+    <entry>
+        <title type="html"><![CDATA[Le novità di Sagrest: SumUp, scontrini fiscali e SagrestAI]]></title>
+        <id>https://docs.sagrest.it/blog/novita-disponibili-2026</id>
+        <link href="https://docs.sagrest.it/blog/novita-disponibili-2026"/>
+        <updated>2026-12-23T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Illustrazione natalizia: una cassa con accesso tramite PIN, un lucchetto, uno scontrino con la scritta "Buone feste", un albero e dei regali]]></summary>
+        <content type="html"><![CDATA[<p><em><img decoding="async" loading="lazy" alt="Illustrazione natalizia: una cassa con accesso tramite PIN, un lucchetto, uno scontrino con la scritta &amp;quot;Buone feste&amp;quot;, un albero e dei regali" src="https://docs.sagrest.it/assets/images/novita-natale-2026-10f1d7932cef4abe6c7ef60b2e1ef0be.png" width="1600" height="840" class="img_GdJX"></em></p>
+<p>A giugno avevamo <a class="" href="https://docs.sagrest.it/blog/novita-in-arrivo-2026">anticipato le novità in arrivo</a>. Ecco cosa è cambiato in Sagrest e dove trovare le istruzioni.</p>
+<h2 class="anchor anchorTargetStickyNavbar_v3SX" id="pagamenti-con-sumup">Pagamenti con SumUp<a href="https://docs.sagrest.it/blog/novita-disponibili-2026#pagamenti-con-sumup" class="hash-link" aria-label="Link diretto a Pagamenti con SumUp" title="Link diretto a Pagamenti con SumUp" translate="no">​</a></h2>
+<p>Le casse inviano l'importo direttamente al lettore di carte. Dalla dashboard si possono controllare stato, batteria e connessione di ogni lettore. <a class="" href="https://docs.sagrest.it/docs/server/sumup">Come collegare SumUp</a></p>
+<h2 class="anchor anchorTargetStickyNavbar_v3SX" id="scontrini-fiscali-con-cassaplus">Scontrini fiscali con CassaPlus<a href="https://docs.sagrest.it/blog/novita-disponibili-2026#scontrini-fiscali-con-cassaplus" class="hash-link" aria-label="Link diretto a Scontrini fiscali con CassaPlus" title="Link diretto a Scontrini fiscali con CassaPlus" translate="no">​</a></h2>
+<p>Sagrest può emettere scontrini, resi e annulli tramite CassaPlus. I report mostrano anche il riepilogo IVA. <a class="" href="https://docs.sagrest.it/docs/server/cassaplus">Come attivare la fiscalizzazione</a></p>
+<h2 class="anchor anchorTargetStickyNavbar_v3SX" id="sagrestai">SagrestAI<a href="https://docs.sagrest.it/blog/novita-disponibili-2026#sagrestai" class="hash-link" aria-label="Link diretto a SagrestAI" title="Link diretto a SagrestAI" translate="no">​</a></h2>
+<p>Il nuovo assistente risponde a domande sulle vendite e sul programma, modifica prodotti e menù e ricava un menù dalla foto di un listino. <a class="" href="https://docs.sagrest.it/docs/server/sagrestai">Come usare SagrestAI</a></p>
+<p>Chi utilizza già un altro assistente AI può <a class="" href="https://docs.sagrest.it/docs/server/mcp">collegarlo tramite MCP</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_v3SX" id="accesso-alle-casse-con-pin">Accesso alle casse con PIN<a href="https://docs.sagrest.it/blog/novita-disponibili-2026#accesso-alle-casse-con-pin" class="hash-link" aria-label="Link diretto a Accesso alle casse con PIN" title="Link diretto a Accesso alle casse con PIN" translate="no">​</a></h2>
+<p>Ogni cassiere accede alla cassa con il proprio utente. Negli ordini è indicato chi li ha registrati e chi li ha modificati. <a class="" href="https://docs.sagrest.it/docs/client/introduzione#accesso-alla-cassa">Come funziona l'accesso</a></p>
+<h2 class="anchor anchorTargetStickyNavbar_v3SX" id="nuova-dashboard">Nuova dashboard<a href="https://docs.sagrest.it/blog/novita-disponibili-2026#nuova-dashboard" class="hash-link" aria-label="Link diretto a Nuova dashboard" title="Link diretto a Nuova dashboard" translate="no">​</a></h2>
+<p>L'interfaccia di gestione è stata rinnovata. Tra le aggiunte ci sono l'<a class="" href="https://docs.sagrest.it/docs/server/ordini">elenco degli ordini</a> di ogni menù, la <a class="" href="https://docs.sagrest.it/docs/server/menu#duplicare-un-men%C3%B9">duplicazione dei menù</a> e l'<a class="" href="https://docs.sagrest.it/docs/server/menu#attivazione-automatica-online">attivazione automatica del menù online</a>.</p>
+<p>Prima di aggiornare un'installazione esistente, <a class="" href="https://docs.sagrest.it/docs/server/amministrazione#gestione-database">esportare il database</a> e creare un utente per ogni cassiere.</p>
+<p>Buone feste da Sagrest! 🎄</p>]]></content>
+        <author>
+            <name>Matteo Gheza</name>
+            <uri>https://matteogheza.it</uri>
+        </author>
+        <category label="Note di rilascio" term="Note di rilascio"/>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Novità in arrivo su Sagrest!]]></title>
         <id>https://docs.sagrest.it/blog/novita-in-arrivo-2026</id>

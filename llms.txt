@@ -5,18 +5,23 @@
 
 ## docs
 
-- [Introduzione al client](/docs/client/introduzione.md)
+- [Utilizzo della cassa](/docs/client/introduzione.md): Il client è il programma installato sui computer delle casse. Permette di registrare gli ordini, incassare i pagamenti e stampare comande e scontrini. Per funzionare deve essere collegato al server locale.
 - [Introduzione](/docs/intro.md): Queste pagine di documentazione permettono di comprendere il funzionamento della soluzione "Sagrest",
 - [Configurazione dell'ordinazione online](/docs/online/configurazione.md): Attivazione della funzionalità
 - [Ordini online (server remoto)](/docs/online/introduzione.md): La funzione di ordinazione online di Sagrest consente ai fruitori dell'evento di effettuare ordini direttamente dal proprio telefono, migliorando così l'efficienza del servizio e la soddisfazione dei clienti. Con questa modalità, gli utenti possono visualizzare il menu completo, selezionare le quantità dei piatti desiderati, e inviare l'ordine senza dover fare lunghe code.
 - [Amministrazione di sistema](/docs/server/amministrazione.md): In questa pagina, è possibile visualizzare le informazioni di diagnostica e modificare lo stato della connessione con il server remoto di ordinazioni online.
+- [Fiscalizzazione con CassaPlus](/docs/server/cassaplus.md): Sagrest può emettere gli scontrini fiscali (documenti commerciali) tramite il servizio in cloud CassaPlus. Quando la fiscalizzazione è attiva, ogni ordine pagato in cassa genera uno scontrino; resi e annulli generano i relativi documenti.
 - [Categorie](/docs/server/categorie.md): In questa sezione è possibile gestire le categorie dei prodotti e dei pacchetti.
 - [Introduzione al server locale](/docs/server/introduzione.md): Questa soluzione di gestione delle ordinazioni funziona grazie ad un server centrale e indipendente, installato nella rete locale, che coordina tutti i client (le casse) e comunica con il server remoto per la funzione di ordini online.
+- [Collegare assistenti AI esterni con MCP](/docs/server/mcp.md): MCP (Model Context Protocol) permette ad assistenti AI esterni di lavorare con i dati di Sagrest. Offre gli stessi strumenti di SagrestAI: categorie, prodotti, pacchetti, menù e report.
 - [Menù](/docs/server/menu.md): In questa sezione è possibile gestire i menù registrati all'interno del gestionale.
 - [Metodi di pagamento](/docs/server/metodiPagamento.md): In questa sezione è possibile gestire i metodi di pagamento registrati all'interno del gestionale.
 - [Opzioni](/docs/server/opzioni.md): Attraverso questa sezione è possibile configurare le impostazioni interne del server e le informazioni della sagra.
+- [Ordini](/docs/server/ordini.md): Da questa pagina è possibile consultare gli ordini registrati in un menù, con i relativi documenti fiscali.
 - [Pacchetti](/docs/server/pacchetti.md): In questa sezione è possibile creare e gestire i “pacchetti”.
-- [Prodotti](/docs/server/prodotti.md): In questa sezione è possibile gestire i prodotti registrati all'interno del gestionale.
+- [Prodotti](/docs/server/prodotti.md): In questa sezione è possibile gestire i prodotti registrati all'interno del gestionale. Il campo Cerca permette di trovare rapidamente un prodotto.
 - [Report](/docs/server/report.md): In questa sezione è possibile visualizzare i report generati dal gestionale sulla base degli ordini registrati, attraverso tabelle e grafici.
-- [Stampanti](/docs/server/stampanti.md): In questa sezione è possibile gestire le stampanti registrati all'interno del gestionale.
-- [Utenti](/docs/server/utenti.md): In questa sezione è possibile gestire i utenti registrati all'interno del gestionale.
+- [SagrestAI](/docs/server/sagrestai.md): SagrestAI è l'assistente integrato nella dashboard. Risponde a domande scritte in linguaggio naturale e può eseguire alcune operazioni al posto dell'utente.
+- [Stampanti](/docs/server/stampanti.md): In questa sezione è possibile gestire le stampanti registrate all'interno del gestionale. Ognuna rappresenta un punto di stampa, ad esempio cucina o bar: il dispositivo reale si associa poi nelle impostazioni di ogni cassa.
+- [Pagamenti con SumUp](/docs/server/sumup.md): Sagrest può inviare l'importo dell'ordine direttamente a un lettore di carte SumUp Solo: il cassiere non deve digitarlo e il pagamento viene collegato all'ordine.
+- [Utenti](/docs/server/utenti.md): In questa sezione è possibile gestire gli utenti registrati all'interno del gestionale. Gli stessi utenti possono accedere alla dashboard e alle casse.

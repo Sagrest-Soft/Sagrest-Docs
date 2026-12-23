@@ -2,6 +2,10 @@
 
 &#x20;In questa sezione è possibile creare e gestire i “pacchetti”. Un **pacchetto** può essere definito come un raggruppamento (insieme) di prodotti il cui prezzo complessivo di vendita risulta scontato e inferiore rispetto alla somma dei prezzi dei singoli prodotti costituenti il suddetto pacchetto. Un pacchetto permette di personalizzare la scelta e la combinazione dei prodotti che lo costituiscono.<br /><!-- -->Tipicamente, un pacchetto è costituito da prodotti appartenenti a categorie diverse (es. primi, secondi, panini, dolci, bibite, etc): all'interno di ciascuna di tali categorie possono essere presenti varie proposte di prodotti tra cui scegliere.
 
+informazioni
+
+Le modifiche sono bloccate finché ci sono casse connesse. Per disconnetterle, vedi [Amministrazione di sistema](/docs/server/amministrazione.md#gestione-client-connessi).
+
 Si veda il seguente esempio: *Pacchetto “Panino + Bibita”*.<br />**
 
 * Il pacchetto “Panino + Bibita”, che include un panino e una bibita, sarà venduto ad un prezzo inferiore rispetto alla somma dei prezzi di panino e bibita acquistati singolarmente
@@ -32,18 +36,18 @@ Oltre ai prodotti da scegliere obbligatoriamente, un pacchetto può presentare e
 
 ## Creare un nuovo pacchetto[​](#creare-un-nuovo-pacchetto "Link diretto a Creare un nuovo pacchetto")
 
-<br /><!-- -->Per creare uno nuovo pacchetto, premere il pulsante `Aggiungi pacchetto` e compilare il form con i dati richiesti:
+<br /><!-- -->Per creare un nuovo pacchetto, premere il pulsante `Aggiungi pacchetto` e compilare il form con i dati richiesti:
 
 * **Nome**: inserire il nome del pacchetto
 
-* **Categoria**: selezionare la categoria a cui appartiene il pacchetto. Se non esiste una categoria adatta, è possibile crearne una nuova premendo il pulsante con il simbolo del `+`.
+* **Categoria**: selezionare la categoria a cui appartiene il pacchetto. Se non esiste una categoria adatta, crearla prima dalla pagina [Categorie](/docs/server/categorie.md).
 
-* **Costo del pacchetto**: è possibile selezionare 2 diverse modalità per il calcolo del prezzo del pacchetto:
+* **Prezzo del pacchetto**: è possibile selezionare 2 diverse modalità per il calcolo del prezzo del pacchetto:
 
   <!-- -->
 
   * **Prezzo fisso**: inserire nel campo successivo il prezzo fisso del pacchetto. Il cliente pagherà sempre questo prezzo, indipendentemente dal prezzo dei prodotti inclusi nel pacchetto.
-  * **Somma prezzi prodotti selezionati**: il prezzo del pacchetto sarà uguale alla somma dei prezzi dei prodotti inclusi nel pacchetto, con applicato uno sconto **opzionale** che si può selezionare nei campi successivi. (lo sconto può essere espresso *in **percentuale** o in **valore***)
+  * **Somma prezzi prodotti**: il prezzo del pacchetto sarà uguale alla somma dei prezzi dei prodotti scelti, meno uno sconto. Compilare **uno solo** dei campi `Sconto %` e `Sconto €`.
 
 warning
 
@@ -53,7 +57,17 @@ informazioni
 
 Se il prezzo fisso di un pacchetto è intero, non è necessario inserire i decimali.
 
-A questo punto, una volta premuto il pulsante di conferma, sarà possibile vedere una nuova riga nella tabella dei pacchetti.<br /><!-- -->Per poter aggiungere i prodotti al pacchetto, premere il pulsante di modifica *(matita stilizzata)* nella riga corrispondente al pacchetto appena creato. Si dovrebbe aprire un banner simile a quello di aggiunta, ma con una nuova sezione per l'aggiunta degli elementi:<br /><br /><!-- -->Per aggiungere un nuovo elemento, premere il pulsante `Aggiungi elemento` e compilare il form con i dati richiesti:<br /><br /><!-- -->Dopo aver inserito tutti gli elementi, premere il pulsante `Salva pacchetto` per confermare le creazione del pacchetto.
+A questo punto, una volta premuto il pulsante di conferma, sarà possibile vedere una nuova riga nella tabella dei pacchetti.<br /><!-- -->Per poter aggiungere i prodotti al pacchetto, premere il pulsante di modifica *(matita stilizzata)* nella riga corrispondente al pacchetto appena creato. Si aprirà una finestra simile a quella di aggiunta, con in più la sezione per gli elementi:<br /><br /><!-- -->Per aggiungere un nuovo elemento, premere il pulsante `Aggiungi elemento` e compilare il form con i dati richiesti:<br />
+
+* **Nome**: inserire il nome mostrato durante la scelta, ad esempio "Bibita"
+* **Obbligatorio**: disattivarlo se il cliente può rinunciare a questo elemento
+* **Prodotti selezionabili**: scegliere uno o più prodotti tra quelli proposti, raggruppati per categoria
+
+Premere `Salva elemento` per ogni elemento. Alla fine, premere `Salva` per confermare il pacchetto.
+
+suggerimento
+
+Se un elemento ha una sola scelta possibile, la cassa può saltare la domanda: attivare `Salta la selezione di un elemento di un bundle se è presente una sola scelta` nelle [impostazioni della cassa](/docs/client/introduzione.md#impostazioni-della-cassa).
 
 ### Esempio[​](#esempio "Link diretto a Esempio")
 
@@ -71,12 +85,24 @@ In caso di problemi con il caricamento del video, prova a<!-- --> [scaricarlo pr
 
 ## Modificare un pacchetto[​](#modificare-un-pacchetto "Link diretto a Modificare un pacchetto")
 
-Per modificare un pacchetto, premere il pulsante di modifica *(matita stilizzata)* nella riga corrispondente al pacchetto che si intende modificare.<br /><!-- -->Compilare il form con i dati richiesti e premere il pulsante `Modifica Pacchetto` per confermare le modifiche.
+Per modificare un pacchetto, premere il pulsante di modifica *(matita stilizzata)* nella riga corrispondente al pacchetto che si intende modificare.<br /><!-- -->Compilare il form con i dati richiesti e premere il pulsante `Salva` per confermare le modifiche.
+
+## Pacchetti e scontrini fiscali[​](#pacchetti-e-scontrini-fiscali "Link diretto a Pacchetti e scontrini fiscali")
+
+Con la [fiscalizzazione CassaPlus](/docs/server/cassaplus.md) attiva:
+
+* sullo scontrino compare una riga per ogni prodotto scelto, con la propria aliquota IVA
+* lo sconto del pacchetto viene ripartito tra i suoi prodotti
+* dopo l'emissione dello scontrino non è possibile cambiare le scelte, ma solo rendere il **pacchetto intero**
 
 ## Eliminare un pacchetto[​](#eliminare-un-pacchetto "Link diretto a Eliminare un pacchetto")
 
-Per eliminare un pacchetto, premere il pulsante di eliminazione *(cestino stilizzato)* nella riga corrispondente al pacchetto che si intende eliminare.
+Un pacchetto si può eliminare solo quando non contiene più elementi:
+
+1. Aprire il pacchetto con il pulsante di modifica *(matita stilizzata)*.
+2. Premere il cestino accanto a ogni elemento e confermare.
+3. Chiudere la finestra e premere il pulsante di eliminazione *(cestino stilizzato)* nella riga corrispondente al pacchetto che si intende eliminare.
 
 pericolo
 
-Per eliminare un pacchetto, **non devono esserci ordini che lo contengano**.<br /><!-- -->Se si tenta di eliminare un pacchetto con ordini ancora associati, verrà visualizzato un messaggio di errore e il pacchetto non verrà eliminato.<br /><!-- -->Prima di eliminare un pacchetto, è necessario eliminare gli ordini che lo contengono.
+Un pacchetto **già ordinato non può essere eliminato**, e lo stesso vale per i suoi elementi già scelti in un ordine. Viene mostrato un messaggio di errore.<br /><!-- -->Per non venderlo più, non inserirlo nei nuovi menù.

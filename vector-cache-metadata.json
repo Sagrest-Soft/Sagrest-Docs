@@ -1,8 +1,8 @@
 {
-  "documentHash": "deba99f16a890b0a6dc5761933c249d7",
-  "builtAt": "2026-06-14T23:11:50.438Z",
+  "documentHash": "1eafebf344ea60f26c0ac6d9c7ae41b8",
+  "builtAt": "2026-12-23T12:32:57.108Z",
   "model": "text-embedding-3-small",
-  "chunkCount": 68,
+  "chunkCount": 167,
   "chunkSize": 1000,
   "chunkOverlap": 200
 }

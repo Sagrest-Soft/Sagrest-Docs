@@ -8,7 +8,7 @@ La funzione di ordinazione online di Sagrest consente ai fruitori dell'evento di
 
 ### Funzionamento del sistema di ordinazione[​](#funzionamento-del-sistema-di-ordinazione "Link diretto a Funzionamento del sistema di ordinazione")
 
-1. L'utente accede al sito web dedicato all'evento e visualizza il menu completo. Da qui, può **selezionare i piatti desiderati** e specificarne la quantità. Una volta completato l'ordine, l'utente lo invia al sistema.
+1. L'utente accede al sito web dedicato all'evento e visualizza il menu completo. Da qui, può **selezionare i piatti desiderati** e specificarne la quantità. Se sceglie un [pacchetto](/docs/server/pacchetti.md), indica anche i prodotti che lo compongono. Una volta completato l'ordine, l'utente lo invia al sistema.
 
 **
 
@@ -23,6 +23,10 @@ La funzione di ordinazione online di Sagrest consente ai fruitori dell'evento di
 ### Aggiornamento delle quantità in tempo reale[​](#aggiornamento-delle-quantità-in-tempo-reale "Link diretto a Aggiornamento delle quantità in tempo reale")
 
 Uno dei punti di forza di questo sistema è l'aggiornamento delle quantità in tempo reale su tutti i dispositivi.<br /><!-- -->Grazie a questa funzione, gli utenti vengono avvisati immediatamente quando un prodotto non è più disponibile, evitando ordini di articoli esauriti. Questo aggiornamento continuo permette una gestione più efficiente dell'inventario, riducendo il rischio di delusioni per i clienti e assicurando una comunicazione trasparente tra l'organizzazione e il pubblico.
+
+### Quando non è possibile ordinare[​](#quando-non-è-possibile-ordinare "Link diretto a Quando non è possibile ordinare")
+
+Se l'evento è terminato o il servizio non è disponibile, la pagina mostra un avviso al posto del menu. Gli organizzatori possono inoltre pubblicare [messaggi personalizzati](/docs/server/amministrazione.md#messaggi-personalizzati-nella-pagina-di-ordinazione-online), ad esempio con gli orari di apertura.
 
 ### Interfaccia intuitiva e facile da usare[​](#interfaccia-intuitiva-e-facile-da-usare "Link diretto a Interfaccia intuitiva e facile da usare")
 
