@@ -24,12 +24,14 @@ Ogni cassiere accede con il proprio utente, lo stesso utilizzato per la dashboar
 
 Gli ordini registrati riportano il nome del cassiere. Per creare gli utenti o cambiare un PIN, vedi [Utenti](../server/utenti.md).
 
+Le funzioni disponibili dipendono dai [permessi per le casse](../server/utenti.md#permessi-per-le-casse) dell'utente. Quelle non consentite sono nascoste o disattivate.
+
 ### Cambiare cassiere
 Dal menu principale, premere `Esci` accanto al nome del cassiere. Il nuovo cassiere può quindi accedere con il proprio PIN.
 
 ### Quando viene richiesto di nuovo il PIN
 - Dopo **2 ore** di inattività e, in ogni caso, dopo **24 ore** dall'accesso
-- Se il PIN o lo username dell'utente vengono modificati
+- Se il PIN, lo username o i permessi per le casse dell'utente vengono modificati
 - Se un amministratore termina l'accesso
 - Se viene effettuato un altro accesso con lo stesso numero di cassa
 
@@ -58,7 +60,7 @@ Quando il cliente comunica il codice del suo [ordine online](../online/introduzi
 ## Pagamento con carta
 Se la cassa è associata a un [lettore SumUp](../server/sumup.md), premendo il metodo di pagamento con carta l'importo viene inviato al lettore. Attendere l'esito prima di fare altre operazioni.
 
-Il pulsante `POS MANUALE`, se attivato, invia al lettore un importo a scelta. **Non chiude e non stampa l'ordine.**
+Il pulsante `POS MANUALE`, se attivato, invia al lettore un importo a scelta. Richiede il permesso `Pagamento POS manuale`. **Non chiude e non stampa l'ordine.**
 
 :::warning
 Se la carta è stata addebitata ma l'ordine non è stato chiuso, premere di nuovo **lo stesso metodo di pagamento**: la carta non verrà addebitata una seconda volta.
@@ -69,13 +71,15 @@ Se la carta è stata addebitata ma l'ordine non è stato chiuso, premere di nuov
 2. Per modificarlo, cambiare i prodotti e confermare con il metodo di pagamento.
 3. Per eliminarlo, premere `ELIMINA ORDINE`.
 
+Per gli ordini registrati da un'altra cassa serve il permesso `Ordini di altre casse`.
+
 Se è già stato emesso uno scontrino fiscale, sono possibili **solo resi o l'annullo completo**. Vedi [Resi e annulli](../server/cassaplus.md#resi-e-annulli).
 
 ## Archivio ordini
 L'archivio elenca gli ordini del menù selezionato. Da qui è possibile modificarli, eliminarli e, con la fiscalizzazione attiva, ristampare lo scontrino con `RISTAMPA SCONTRINO`.
 
 ## Impostazioni della cassa
-Le impostazioni valgono solo per la cassa sulla quale vengono modificate.
+Le impostazioni valgono solo per la cassa sulla quale vengono modificate. Per aprirle serve il permesso `Impostazioni avanzate della cassa`; prima dell'accesso sono disponibili solo quelle di connessione.
 
 | Sezione | Contenuto |
 |---|---|
@@ -89,7 +93,7 @@ Ogni cassa deve avere un **ID diverso**. Se due casse usano lo stesso ID, l'acce
 :::
 
 Alcune opzioni utili:
-- `Impedire di modificare gli ordini di altre casse`: ogni cassa può modificare solo i propri ordini.
+- `Impedire di modificare gli ordini di altre casse`: ogni cassa può modificare solo i propri ordini, anche se l'utente ha il permesso `Ordini di altre casse`.
 - `Permettere di non stampare un ordine modificato`: consente di salvare una modifica senza ristampare la comanda.
 - `Salta la selezione di un elemento di un bundle se è presente una sola scelta`: velocizza l'inserimento dei pacchetti.
 - `Dimentica il certificato del server`: fa chiedere di nuovo la conferma dell'impronta al collegamento successivo.
@@ -97,6 +101,8 @@ Alcune opzioni utili:
 ## Risoluzione dei problemi della cassa
 | Problema | Cosa fare |
 |---|---|
+| Un utente non compare nella schermata di accesso | Assegnargli il permesso [`Usare la cassa`](../server/utenti.md#permessi-per-le-casse). |
+| Un pulsante manca o è disattivato | Controllare i permessi dell'utente. |
 | Errore nella connessione al server | Verificare che il server sia acceso, che la cassa sia in rete e che l'indirizzo sia corretto. |
 | La connessione cade durante l'invio di un ordine | Attendere: la cassa controlla se l'ordine è stato registrato. **Non inserirlo di nuovo** prima dell'esito. |
 | Errore nella configurazione delle stampanti | In `Impostazioni`, controllare il dispositivo associato a ogni stampante. |

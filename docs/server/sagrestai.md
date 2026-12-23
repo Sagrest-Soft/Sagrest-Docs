@@ -46,5 +46,5 @@ Al termine, controllare **nomi, prezzi, IVA e categorie** prima di utilizzare il
 ## Limiti e riservatezza
 - **L'IA può commettere errori.** Verificare sempre i dati importanti e le modifiche eseguite.
 - Per la contabilità, fare riferimento alla pagina [Report](report.md).
-- Messaggi e immagini vengono elaborati da un servizio AI esterno: non inserire dati personali, PIN o token.
+- Messaggi e immagini vengono elaborati da un servizio AI esterno: non inserire dati personali, PIN o token. Le conversazioni vengono inviate anche a Sentry, il servizio di diagnostica usato per migliorare Sagrest.
 - Ogni messaggio può contenere al massimo 7500 caratteri. In una conversazione vengono conservate le ultime 10 immagini inviate.

@@ -26,7 +26,7 @@ Lo username degli utenti deve essere **univoco**. Non è possibile creare due ut
 :::
 
 :::tip
-Creare un utente per ogni cassiere: negli [ordini](ordini.md) sarà indicato chi li ha registrati e modificati.
+Creare un utente per ogni cassiere e assegnargli il permesso [`Usare la cassa`](#permessi-per-le-casse): negli [ordini](ordini.md) sarà indicato chi li ha registrati e modificati.
 :::
 
 ## Permessi
@@ -42,8 +42,25 @@ Creare un utente per ogni cassiere: negli [ordini](ordini.md) sarà indicato chi
 | **Gestione opzioni** | Modificare le [opzioni](opzioni.md) |
 | **Disconnetti client** | Disconnettere le casse |
 | **Esporta database** | Scaricare una copia completa dei dati |
+| **Debug Socket.IO** | Usare la pagina di debug, riservata all'assistenza tecnica: agisce su ordini reali |
 
 I permessi valgono anche per le operazioni richieste a [SagrestAI](sagrestai.md) e per i [token MCP](mcp.md) creati dall'utente.
+
+### Permessi per le casse
+Questi permessi stabiliscono cosa può fare l'utente dalla [cassa](/docs/client/introduzione):
+
+| Permesso | A cosa serve |
+|---|---|
+| **Usare la cassa** | Registrare, parcheggiare, modificare, eliminare e ristampare gli ordini della propria cassa, completare gli ordini online e incassare con il lettore di carte |
+| **Ordini di altre casse** | Modificare ed eliminare gli ordini registrati da un'altra cassa. Richiede anche `Usare la cassa` |
+| **Impostazioni avanzate della cassa** | Aprire le [impostazioni della cassa](/docs/client/introduzione#impostazioni-della-cassa) |
+| **Pagamento POS manuale** | Addebitare sul lettore di carte un importo libero, non legato a un ordine |
+
+Per accedere a una cassa serve almeno uno tra `Usare la cassa` e `Impostazioni avanzate della cassa`. Chi non ha nessuno dei due non compare nella schermata di accesso.
+
+:::info
+I **nuovi utenti** non ricevono questi permessi automaticamente. Gli utenti già presenti prima dell'aggiornamento alla versione 3.0.0 li ricevono tutti: togliere quelli non necessari.
+:::
 
 ## Modificare un utente *(e reset del PIN)*
 Per modificare un utente, premere il pulsante di modifica _(matita stilizzata)_ nella riga corrispondente all'utente che si intende modificare.  
@@ -55,7 +72,7 @@ Se si vuole resettare il PIN dell'utente, inserire il nuovo PIN nel campo `PIN` 
 :::
 
 :::warning
-Cambiando il PIN o lo username, l'utente viene **scollegato dalle casse** e deve accedere di nuovo. Evitare di farlo durante il servizio.
+Cambiando il PIN, lo username o i [permessi per le casse](#permessi-per-le-casse), l'utente viene **scollegato dalle casse** e deve accedere di nuovo. Evitare di farlo durante il servizio.
 :::
 
 ## Eliminare un utente
