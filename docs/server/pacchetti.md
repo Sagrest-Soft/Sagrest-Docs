@@ -11,6 +11,10 @@ Un pacchetto permette di personalizzare la scelta e la combinazione dei prodotti
 Tipicamente, un pacchetto è costituito da prodotti appartenenti a categorie diverse (es. primi, secondi, panini, dolci, bibite, etc):
 all'interno di ciascuna di tali categorie possono essere presenti varie proposte di prodotti tra cui scegliere.
 
+:::info
+Le modifiche sono bloccate finché ci sono casse connesse. Per disconnetterle, vedi [Amministrazione di sistema](amministrazione.md#gestione-client-connessi).
+:::
+
 Si veda il seguente esempio: *Pacchetto “Panino + Bibita”*.  
 *![](/img/server/bundles_example.svg)*  
 
@@ -34,12 +38,12 @@ in tal caso, l'utente può decidere se includere o meno tali elementi nel pacche
 
 ## Creare un nuovo pacchetto
 ![](/img/server/bundles_add.png)  
-Per creare uno nuovo pacchetto, premere il pulsante `Aggiungi pacchetto` e compilare il form con i dati richiesti:
+Per creare un nuovo pacchetto, premere il pulsante `Aggiungi pacchetto` e compilare il form con i dati richiesti:
 - **Nome**: inserire il nome del pacchetto
-- **Categoria**: selezionare la categoria a cui appartiene il pacchetto. Se non esiste una categoria adatta, è possibile crearne una nuova premendo il pulsante con il simbolo del `+`.
-- **Costo del pacchetto**: è possibile selezionare 2 diverse modalità per il calcolo del prezzo del pacchetto:
+- **Categoria**: selezionare la categoria a cui appartiene il pacchetto. Se non esiste una categoria adatta, crearla prima dalla pagina [Categorie](categorie.md).
+- **Prezzo del pacchetto**: è possibile selezionare 2 diverse modalità per il calcolo del prezzo del pacchetto:
   - **Prezzo fisso**: inserire nel campo successivo il prezzo fisso del pacchetto. Il cliente pagherà sempre questo prezzo, indipendentemente dal prezzo dei prodotti inclusi nel pacchetto.
-  - **Somma prezzi prodotti selezionati**: il prezzo del pacchetto sarà uguale alla somma dei prezzi dei prodotti inclusi nel pacchetto, con applicato uno sconto **opzionale** che si può selezionare nei campi successivi. (lo sconto può essere espresso *in **percentuale** o in **valore***) 
+  - **Somma prezzi prodotti**: il prezzo del pacchetto sarà uguale alla somma dei prezzi dei prodotti scelti, meno uno sconto. Compilare **uno solo** dei campi `Sconto %` e `Sconto €`.
 
 :::warning
 Il nome dei pacchetti deve essere **univoco**. Non è possibile creare due pacchetti con lo stesso nome.
@@ -50,11 +54,19 @@ Se il prezzo fisso di un pacchetto è intero, non è necessario inserire i decim
 :::
 
 A questo punto, una volta premuto il pulsante di conferma, sarà possibile vedere una nuova riga nella tabella dei pacchetti.  
-Per poter aggiungere i prodotti al pacchetto, premere il pulsante di modifica _(matita stilizzata)_ nella riga corrispondente al pacchetto appena creato. Si dovrebbe aprire un banner simile a quello di aggiunta, ma con una nuova sezione per l'aggiunta degli elementi:  
-![](/img/server/bundles_elements_empty.png)  
+Per poter aggiungere i prodotti al pacchetto, premere il pulsante di modifica _(matita stilizzata)_ nella riga corrispondente al pacchetto appena creato. Si aprirà una finestra simile a quella di aggiunta, con in più la sezione per gli elementi:  
+![Modifica di un pacchetto, con i suoi elementi](/img/server/bundles_edit.png)  
 Per aggiungere un nuovo elemento, premere il pulsante `Aggiungi elemento` e compilare il form con i dati richiesti:  
-![](/img/server/bundles_add_element.png)  
-Dopo aver inserito tutti gli elementi, premere il pulsante `Salva pacchetto` per confermare le creazione del pacchetto.  
+![Aggiunta di un elemento al pacchetto](/img/server/bundles_add_element.png)  
+- **Nome**: inserire il nome mostrato durante la scelta, ad esempio "Bibita"
+- **Obbligatorio**: disattivarlo se il cliente può rinunciare a questo elemento
+- **Prodotti selezionabili**: scegliere uno o più prodotti tra quelli proposti, raggruppati per categoria
+
+Premere `Salva elemento` per ogni elemento. Alla fine, premere `Salva` per confermare il pacchetto.  
+
+:::tip
+Se un elemento ha una sola scelta possibile, la cassa può saltare la domanda: attivare `Salta la selezione di un elemento di un bundle se è presente una sola scelta` nelle [impostazioni della cassa](/docs/client/introduzione#impostazioni-della-cassa).
+:::
 
 ### Esempio
 Di seguito, un video che mostra la creazione di un pacchetto con 3 elementi.
@@ -73,13 +85,21 @@ import PeertubeVideo from '@site/src/components/PeertubeVideo';
 
 ## Modificare un pacchetto
 Per modificare un pacchetto, premere il pulsante di modifica _(matita stilizzata)_ nella riga corrispondente al pacchetto che si intende modificare.  
-Compilare il form con i dati richiesti e premere il pulsante `Modifica Pacchetto` per confermare le modifiche.
+Compilare il form con i dati richiesti e premere il pulsante `Salva` per confermare le modifiche.
+
+## Pacchetti e scontrini fiscali
+Con la [fiscalizzazione CassaPlus](cassaplus.md) attiva:
+- sullo scontrino compare una riga per ogni prodotto scelto, con la propria aliquota IVA
+- lo sconto del pacchetto viene ripartito tra i suoi prodotti
+- dopo l'emissione dello scontrino non è possibile cambiare le scelte, ma solo rendere il **pacchetto intero**
 
 ## Eliminare un pacchetto
-Per eliminare un pacchetto, premere il pulsante di eliminazione _(cestino stilizzato)_ nella riga corrispondente al pacchetto che si intende eliminare.
+Un pacchetto si può eliminare solo quando non contiene più elementi:
+1. Aprire il pacchetto con il pulsante di modifica _(matita stilizzata)_.
+2. Premere il cestino accanto a ogni elemento e confermare.
+3. Chiudere la finestra e premere il pulsante di eliminazione _(cestino stilizzato)_ nella riga corrispondente al pacchetto che si intende eliminare.
 
 :::danger
-Per eliminare un pacchetto, **non devono esserci ordini che lo contengano**.  
-Se si tenta di eliminare un pacchetto con ordini ancora associati, verrà visualizzato un messaggio di errore e il pacchetto non verrà eliminato.  
-Prima di eliminare un pacchetto, è necessario eliminare gli ordini che lo contengono.
+Un pacchetto **già ordinato non può essere eliminato**, e lo stesso vale per i suoi elementi già scelti in un ordine. Viene mostrato un messaggio di errore.  
+Per non venderlo più, non inserirlo nei nuovi menù.
 :::
