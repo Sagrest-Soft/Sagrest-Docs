@@ -3,7 +3,10 @@ slug: novita-disponibili-2026
 title: "Le novità di Sagrest: SumUp, scontrini fiscali e SagrestAI"
 authors: [matteogheza]
 tags: [release]
+image: /img/blog/novita-natale-2026.png
 ---
+
+*![Illustrazione natalizia: una cassa con accesso tramite PIN, un lucchetto, uno scontrino con la scritta "Buone feste", un albero e dei regali](/img/blog/novita-natale-2026.png)*
 
 A giugno avevamo [anticipato le novità in arrivo](/blog/novita-in-arrivo-2026). Ecco cosa è cambiato in Sagrest e dove trovare le istruzioni.
 
@@ -27,3 +30,5 @@ Ogni cassiere accede alla cassa con il proprio utente. Negli ordini è indicato 
 L'interfaccia di gestione è stata rinnovata. Tra le aggiunte ci sono l'[elenco degli ordini](/docs/server/ordini) di ogni menù, la [duplicazione dei menù](/docs/server/menu#duplicare-un-menù) e l'[attivazione automatica del menù online](/docs/server/menu#attivazione-automatica-online).
 
 Prima di aggiornare un'installazione esistente, [esportare il database](/docs/server/amministrazione#gestione-database) e creare un utente per ogni cassiere.
+
+Buone feste da Sagrest! 🎄
